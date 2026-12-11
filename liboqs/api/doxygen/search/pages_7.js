@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['key_20encapsulation_20mechanisms_0',['Key encapsulation mechanisms',['../index.html#key-encapsulation-mechanisms',1,'']]]
+  ['hash_20based_20signatures_0',['Stateful Hash Based Signatures',['../options-for-configuring-liboqs-builds.html#stateful-hash-based-signatures',1,'']]],
+  ['how_20to_20report_1',['Deciding how to report',['../security-policy.html#deciding-how-to-report',1,'']]]
 ];

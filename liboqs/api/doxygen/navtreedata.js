@@ -50,6 +50,7 @@ var NAVTREE =
       [ "BUILD_SHARED_LIBS", "options-for-configuring-liboqs-builds.html#bUILD_SHARED_LIBS", null ],
       [ "CMAKE_BUILD_TYPE", "options-for-configuring-liboqs-builds.html#cMAKE_BUILD_TYPE", null ],
       [ "CMAKE_INSTALL_PREFIX", "options-for-configuring-liboqs-builds.html#cMAKE_INSTALL_PREFIX", null ],
+      [ "CMAKE_POSITION_INDEPENDENT_CODE", "options-for-configuring-liboqs-builds.html#cMAKE_POSITION_INDEPENDENT_CODE", null ],
       [ "OQS_ENABLE_KEM_ALG/OQS_ENABLE_SIG_ALG/OQS_ENABLE_SIG_STFL_ALG", "options-for-configuring-liboqs-builds.html#oQS_ENABLE_KEM_ALGOQS_ENABLE_SIG_ALGOQS_ENABLE_SIG_STFL_ALG", null ],
       [ "OQS_ALGS_ENABLED", "options-for-configuring-liboqs-builds.html#oQS_ALGS_ENABLED", null ],
       [ "OQS_BUILD_ONLY_LIB", "options-for-configuring-liboqs-builds.html#oQS_BUILD_ONLY_LIB", null ],
@@ -66,17 +67,22 @@ var NAVTREE =
       [ "OQS_SPEED_USE_ARM_PMU", "options-for-configuring-liboqs-builds.html#oQS_SPEED_USE_ARM_PMU", null ],
       [ "USE_COVERAGE", "options-for-configuring-liboqs-builds.html#uSE_COVERAGE", null ],
       [ "USE_SANITIZER", "options-for-configuring-liboqs-builds.html#uSE_SANITIZER", null ],
-      [ "OQS_ENABLE_TEST_CONSTANT_TIME", "options-for-configuring-liboqs-builds.html#oQS_ENABLE_TEST_CONSTANT_TIME", null ],
+      [ "OQS_ENABLE_TEST_CONSTANT_TIME_VALGRIND", "options-for-configuring-liboqs-builds.html#oQS_ENABLE_TEST_CONSTANT_TIME_VALGRIND", null ],
+      [ "OQS_ENABLE_TEST_CONSTANT_TIME_MEMSAN", "options-for-configuring-liboqs-builds.html#oQS_ENABLE_TEST_CONSTANT_TIME_MEMSAN", null ],
       [ "OQS_STRICT_WARNINGS", "options-for-configuring-liboqs-builds.html#oQS_STRICT_WARNINGS", null ],
       [ "OQS_EMBEDDED_BUILD", "options-for-configuring-liboqs-builds.html#oQS_EMBEDDED_BUILD", null ],
       [ "OQS_MEMOPT_BUILD", "options-for-configuring-liboqs-builds.html#oQS_MEMOPT_BUILD", null ],
-      [ "OQS_LIBJADE_BUILD", "options-for-configuring-liboqs-builds.html#oQS_LIBJADE_BUILD", null ],
-      [ "OQS_ENABLE_LIBJADE_KEM_ALG/OQS_ENABLE_LIBJADE_SIG_ALG", "options-for-configuring-liboqs-builds.html#oQS_ENABLE_LIBJADE_KEM_ALGOQS_ENABLE_LIBJADE_SIG_ALG", null ],
       [ "OQS_BUILD_FUZZ_TESTS", "options-for-configuring-liboqs-builds.html#oQS_BUILD_FUZZ_TESTS", null ]
     ] ],
     [ "Security Policy", "security-policy.html", [
       [ "Supported Versions", "security-policy.html#supported-versions", null ],
-      [ "Reporting a Vulnerability", "security-policy.html#reporting-a-vulnerability", null ],
+      [ "Deciding how to report", "security-policy.html#deciding-how-to-report", [
+        [ "Report publicly as an issue or a pull request with a fix", "security-policy.html#report-publicly-as-an-issue-or-a-pull-request-with-a-fix", null ],
+        [ "Report privately as a GitHub security advisory", "security-policy.html#report-privately-as-a-gitHub-security-advisory", null ],
+        [ "Not a liboqs vulnerability", "security-policy.html#not-a-liboqs-vulnerability", null ]
+      ] ],
+      [ "Criteria for a valid security report", "security-policy.html#criteria-for-a-valid-security-report", null ],
+      [ "Reporting a vulnerability", "security-policy.html#reporting-a-vulnerability", null ],
       [ "Threat Model", "security-policy.html#threat-model", null ],
       [ "Security Response Process", "security-policy.html#security-response-process", null ]
     ] ],
@@ -105,8 +111,9 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "aes__ops_8h.html",
-"sig_8h.html#a46929706ed2248204094794de5c35dca",
-"sig__stfl_8h.html#ae3e063b8cd1013067aa84b78aca989c7"
+"sig_8h.html#a38df3f36a6b6f38f597fb1c8e66ac0a6",
+"sig__stfl_8h.html#a1d1d7982da726d4d4db14e7dcc1f5ae9",
+"struct_o_q_s___s_i_g___s_t_f_l___s_e_c_r_e_t___k_e_y.html"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';

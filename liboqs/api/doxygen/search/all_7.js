@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['ignore_5funused_5ffunc_0',['IGNORE_UNUSED_FUNC',['../common_8h.html#a40145918b898afc42270868925d73b70',1,'common.h']]],
-  ['ind_5fcca_1',['ind_cca',['../struct_o_q_s___k_e_m.html#af7d1d10e2ad38d4454b7f8cd07786042',1,'OQS_KEM']]]
+  ['hash_20based_20signatures_0',['Stateful Hash Based Signatures',['../options-for-configuring-liboqs-builds.html#stateful-hash-based-signatures',1,'']]],
+  ['how_20to_20report_1',['Deciding how to report',['../security-policy.html#deciding-how-to-report',1,'']]]
 ];

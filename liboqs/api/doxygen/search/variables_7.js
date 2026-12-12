@@ -7,5 +7,5 @@ var searchData=
   ['length_5fsecret_5fkey_4',['length_secret_key',['../struct_o_q_s___k_e_m.html#a6e05a35b4970bb9206da808739afec12',1,'OQS_KEM::length_secret_key'],['../struct_o_q_s___s_i_g.html#a05466b7167722d6d94df8988e233112e',1,'OQS_SIG::length_secret_key'],['../struct_o_q_s___s_i_g___s_t_f_l___s_e_c_r_e_t___k_e_y.html#a420a4b0415d391e3b24bc522ff41d67b',1,'OQS_SIG_STFL_SECRET_KEY::length_secret_key']]],
   ['length_5fshared_5fsecret_5',['length_shared_secret',['../struct_o_q_s___k_e_m.html#a2c4950cde0f80a1db2918a426ce44c13',1,'OQS_KEM']]],
   ['length_5fsignature_6',['length_signature',['../struct_o_q_s___s_i_g.html#a14fa2c5cf1e6521fbeadabdaba21fe53',1,'OQS_SIG']]],
-  ['lock_5fkey_7',['lock_key',['../struct_o_q_s___s_i_g___s_t_f_l___s_e_c_r_e_t___k_e_y.html#a23a70cdebb591e8a4204e7c171a75037',1,'OQS_SIG_STFL_SECRET_KEY']]]
+  ['lock_5fkey_7',['lock_key',['../struct_o_q_s___s_i_g___s_t_f_l___s_e_c_r_e_t___k_e_y.html#a9d48a53b6eeeb0d5c8afef20d3803103',1,'OQS_SIG_STFL_SECRET_KEY']]]
 ];

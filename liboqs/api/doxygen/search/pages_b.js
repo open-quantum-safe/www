@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['platform_20limitations_0',['Platform limitations',['../index.html#platform-limitations',1,'']]],
-  ['policy_1',['Security Policy',['../security-policy.html',1,'']]],
-  ['process_2',['Security Response Process',['../security-policy.html#security-response-process',1,'']]]
+  ['mac_0',['Linux and Mac',['../index.html#linux-and-mac',1,'']]],
+  ['mechanisms_1',['Key encapsulation mechanisms',['../index.html#key-encapsulation-mechanisms',1,'']]],
+  ['model_2',['Threat Model',['../security-policy.html#threat-model',1,'']]]
 ];

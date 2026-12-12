@@ -7,13 +7,15 @@ nav_order: 3
 
 # Security policy
 
-The [liboqs security policy document](https://github.com/open-quantum-safe/liboqs/blob/main/SECURITY.md) lists the supported versions of liboqs and describes the threat model that liboqs aims to protect against.  
+The [liboqs security policy document](https://github.com/open-quantum-safe/liboqs/blob/main/SECURITY.md) lists the supported versions of liboqs, explains which problems should be reported privately and which publicly, sets out the criteria for a valid security report, and describes the threat model that liboqs aims to protect against.  The [liboqs threat model](https://github.com/open-quantum-safe/liboqs/blob/main/.github/THREAT_MODEL.md) describes in more detail the security boundaries used to assess reports.
 
 Security reports for liboqs will be handled in accordance with the [OQS security response process](https://github.com/open-quantum-safe/tsc/blob/main/security/response-process.md).
 
 ## Reporting security bugs
 
-If you think you have found a security bug in OQS software, please submit a security disclosure on GitHub for [liboqs](https://github.com/open-quantum-safe/liboqs/security) or [oqs-provider](https://github.com/open-quantum-safe/oqs-provider/security).  
+Before reporting a security bug in liboqs, please read [how to decide how to report](https://github.com/open-quantum-safe/liboqs/blob/main/SECURITY.md#deciding-how-to-report) in the liboqs security policy.  Because liboqs is intended for prototyping and experimentation, many bugs, such as crashes without memory corruption, memory leaks, and hardening suggestions, should be reported publicly as a GitHub issue or as a pull request with a fix.  Problems in the categories that the policy lists for private reporting, such as memory-safety violations that attacker-controlled input can trigger or disclosure of secret key material, should be submitted as a [draft security advisory on GitHub](https://github.com/open-quantum-safe/liboqs/security/advisories/new).  Reports that do not meet the policy's criteria may be closed and redirected to the public issue tracker.
+
+For oqs-provider, please submit a [security disclosure on GitHub](https://github.com/open-quantum-safe/oqs-provider/security).
 
 We do not run a bug bounty program.
 

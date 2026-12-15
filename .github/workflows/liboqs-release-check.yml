@@ -1,0 +1,71 @@
+name: Check for new liboqs release
+
+# The _includes/liboqs submodule is pinned to liboqs releases and updated by
+# hand (see README.md). Dependabot can't track releases because liboqs tags
+# them on release/* branches, so this workflow opens an issue instead when
+# liboqs publishes a release that the submodule doesn't point to yet.
+
+on:
+  schedule:
+    - cron: '23 13 * * 1'  # Mondays 13:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # pin@v4
+        with:
+          persist-credentials: false
+      - name: Open an issue if liboqs has a newer release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIBOQS_REPO: open-quantum-safe/liboqs
+        run: |
+          set -euo pipefail
+
+          # Latest published release (gh skips drafts and pre-releases).
+          tag=$(gh release view --repo "$LIBOQS_REPO" --json tagName --jq .tagName)
+          if [[ ! "$tag" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Unexpected liboqs release tag '$tag'; update this workflow if the tag format changed."
+            exit 1
+          fi
+          release_sha=$(gh api "repos/$LIBOQS_REPO/commits/$tag" --jq .sha)
+          pinned_sha=$(git ls-tree HEAD _includes/liboqs | awk '{print $3}')
+          echo "Latest liboqs release: $tag ($release_sha)"
+          echo "Submodule points to:   $pinned_sha"
+
+          if [[ "$pinned_sha" == "$release_sha" ]]; then
+            echo "Submodule is at the latest release; nothing to do."
+            exit 0
+          fi
+
+          # One issue per release. Closed issues count too, so closing the
+          # issue without updating stops further reminders for that release.
+          title="Update website for liboqs $tag"
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state all \
+                       --search "\"$title\" in:title" --json title \
+                     | jq --arg t "$title" '[.[] | select(.title == $t)] | length')
+          if [[ "$existing" -gt 0 ]]; then
+            echo "An issue titled '$title' already exists; not opening another."
+            exit 0
+          fi
+
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          cat > "$RUNNER_TEMP/issue.md" <<EOF
+          liboqs [$tag](https://github.com/$LIBOQS_REPO/releases/tag/$tag) has been released, but \`_includes/liboqs\` points to [\`${pinned_sha:0:7}\`](https://github.com/$LIBOQS_REPO/commit/$pinned_sha).
+
+          - [ ] Point the submodule at the release: \`git -C _includes/liboqs fetch --tags && git -C _includes/liboqs checkout $tag\`
+          - [ ] Regenerate the API documentation with \`./gen-c-api-docs.sh\`
+          - [ ] Add pages under \`liboqs/algorithms/\` for new algorithms and update \`liboqs/algorithms/index.md\`
+          - [ ] Announce the release in \`index.md\`
+          - [ ] Check \`liboqs/index.md\` and \`liboqs/security.md\` against the release notes
+
+          Opened by the [liboqs release check]($run_url) workflow.
+          EOF
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$RUNNER_TEMP/issue.md"

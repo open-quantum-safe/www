@@ -1,10 +1,7 @@
 version: 2
 updates:
-- package-ecosystem: gitsubmodule
-  directory: "/"
-  schedule:
-    interval: weekly
-  open-pull-requests-limit: 10
+# The liboqs submodule is deliberately not listed here: it is pinned to liboqs
+# releases, which Dependabot can't follow. See .github/workflows/liboqs-release-check.yml.
 - package-ecosystem: bundler
   directory: "/"
   schedule:
